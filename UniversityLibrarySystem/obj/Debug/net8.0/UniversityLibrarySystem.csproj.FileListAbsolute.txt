@@ -1,0 +1,28 @@
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.exe
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.deps.json
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.runtimeconfig.json
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.pdb
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.AssemblyInfoInputs.cache
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.AssemblyInfo.cs
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.csproj.CoreCompileInputs.cache
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\refint\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.pdb
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.genruntimeconfig.cache
+C:\Users\Lahiru Vimukthi\Downloads\UniversityLibrarySystem\UniversityLibrarySystem\obj\Debug\net8.0\ref\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.exe
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.deps.json
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.runtimeconfig.json
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\bin\Debug\net8.0\UniversityLibrarySystem.pdb
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.AssemblyInfoInputs.cache
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.AssemblyInfo.cs
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.csproj.CoreCompileInputs.cache
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\refint\UniversityLibrarySystem.dll
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.pdb
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\UniversityLibrarySystem.genruntimeconfig.cache
+C:\Users\Lahiru Vimukthi\Desktop\University Library System\UniversityLibrarySystem\obj\Debug\net8.0\ref\UniversityLibrarySystem.dll
