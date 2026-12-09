@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Lahiru Vimukthi\\Documents\\GitHub\\University_library_management_System_in_OOP\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj": {}
+    "C:\\Users\\Lahiru Vimukthi\\Desktop\\University  Library System\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Lahiru Vimukthi\\Documents\\GitHub\\University_library_management_System_in_OOP\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj": {
+    "C:\\Users\\Lahiru Vimukthi\\Desktop\\University  Library System\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Lahiru Vimukthi\\Documents\\GitHub\\University_library_management_System_in_OOP\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj",
+        "projectUniqueName": "C:\\Users\\Lahiru Vimukthi\\Desktop\\University  Library System\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj",
         "projectName": "UniversityLibrarySystem",
-        "projectPath": "C:\\Users\\Lahiru Vimukthi\\Documents\\GitHub\\University_library_management_System_in_OOP\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj",
+        "projectPath": "C:\\Users\\Lahiru Vimukthi\\Desktop\\University  Library System\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj",
         "packagesPath": "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Lahiru Vimukthi\\Documents\\GitHub\\University_library_management_System_in_OOP\\UniversityLibrarySystem\\obj\\",
+        "outputPath": "C:\\Users\\Lahiru Vimukthi\\Desktop\\University  Library System\\UniversityLibrarySystem\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -30,6 +30,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -44,11 +45,18 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
+          "dependencies": {
+            "MySqlConnector": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -60,12 +68,30 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

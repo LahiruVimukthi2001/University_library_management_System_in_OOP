@@ -1,8 +1,17 @@
 {
   "version": 2,
-  "dgSpecHash": "Yc6dr3AQ4cU=",
+  "dgSpecHash": "mpjSlwTCbLk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Lahiru Vimukthi\\Documents\\GitHub\\University_library_management_System_in_OOP\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\Lahiru Vimukthi\\Desktop\\University  Library System\\UniversityLibrarySystem\\UniversityLibrarySystem.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.15\\microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\mysqlconnector\\3.0.0\\mysqlconnector.3.0.0.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\system.diagnostics.diagnosticsource\\10.0.15\\system.diagnostics.diagnosticsource.10.0.15.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\Lahiru Vimukthi\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.34\\microsoft.netcore.app.host.win-x64.8.0.34.nupkg.sha512"
+  ],
   "logs": []
 }
