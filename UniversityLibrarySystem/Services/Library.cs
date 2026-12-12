@@ -6,26 +6,49 @@ using UniversityLibrarySystem.Models;
 
 namespace UniversityLibrarySystem.Services;
 
+/// <summary>
+/// Manages the main operations of the University Library Management System.
+/// This class follows OOP principles such as encapsulation,abstraction, polymorphism, and dependency injection.
+/// </summary>
 public class Library
 {
+    // Encapsulation:
+    // The database connection object is private, so external classes cannot directly access the internal database operations.
     private readonly DatabaseConnection _database = new();
+
+    // Abstraction:
+    // The interface allows the Library class to use different notification implementations without depending on a specific notification class.
     private INotifiable Inotifier;
 
+
+    /// <summary>
+    /// Initializes the Library service with a notification implementation.
+    /// Dependency Injection: The notification object is supplied through the constructor
+    /// instead of being created directly inside this class.
+    /// </summary>
+    /// <param name="notifier">Notification service implementing INotifiable.</param>
     public Library(INotifiable notifier)
     {
         Inotifier = notifier;
     }
 
-    // Change notification method
+    /// <summary>
+    /// Changes the notification implementation at runtime.
+    /// This provides flexibility to replace one notification service with another without modifying the Library class.
+    /// </summary>
+    /// <param name="notifier">New notification implementation.</param>
     public void SetNotifier(INotifiable notifier)
     {
         Inotifier = notifier;
     }
 
-    // ==========================================
-    // ADD LIBRARY ITEM
-    // ==========================================
-
+    /// <summary>
+    /// Adds a new library item to the database.
+    /// Polymorphism: The method accepts LibraryItem as the base class.
+    /// Runtime type checking identifies whether the supplied object is a Book or Journal.
+    /// This allows different item types to be handled through one common method.
+    /// </summary>
+    /// <param name="item">Library item to be added.</param>
     public void AddItem(LibraryItem item)
     {
         using var connection = _database.GetConnection();
@@ -38,10 +61,12 @@ public class Library
 
         using var command = new MySqlCommand(query, connection);
 
+        // Parameterized SQL queries protect against SQL injection and safely pass values to the database.
         command.Parameters.AddWithValue("@Title", item.Title);
         command.Parameters.AddWithValue("@Author", item.AuthorOrPublisher);
         command.Parameters.AddWithValue("@Available", item.IsAvailable);
 
+        // Polymorphism:The actual object type determines which additional properties should be stored in the database.
         if (item is Book book)
         {
             command.Parameters.AddWithValue("@Type", "Book");
@@ -56,6 +81,7 @@ public class Library
         }
         else
         {
+            // Custom exception prevents unsupported item types from being inserted into the database.
             throw new LibraryException("Unsupported library item type.");
         }
 
@@ -64,10 +90,12 @@ public class Library
         Console.WriteLine("Library item added successfully.");
     }
 
-    // ==========================================
-    // ADD MEMBER
-    // ==========================================
-
+    /// <summary>
+    /// Registers a new library member.
+    /// Encapsulation:Database operations are handled internally.
+    /// Other classes only need to call AddMember().
+    /// </summary>
+    /// <param name="member">Member object containing registration details.</param>
     public void AddMember(Member member)
     {
         using var connection = _database.GetConnection();
@@ -79,6 +107,7 @@ public class Library
 
         using var command = new MySqlCommand(query, connection);
 
+        // Pass member information using SQL parameters.
         command.Parameters.AddWithValue("@Name", member.FullName);
         command.Parameters.AddWithValue("@Email", member.Email);
         command.Parameters.AddWithValue("@Phone", member.PhoneNumber);
@@ -89,9 +118,8 @@ public class Library
     }
 
     // ==========================================
-    // DISPLAY ALL ITEMS
+    // Display All Items
     // ==========================================
-
     public void DisplayAllItems()
     {
         using var connection = _database.GetConnection();
@@ -131,7 +159,6 @@ public class Library
     // ==========================================
     // DISPLAY AVAILABLE ITEMS
     // ==========================================
-
     public void DisplayAvailableItems()
     {
         using var connection = _database.GetConnection();
@@ -162,9 +189,8 @@ public class Library
     }
 
     // ==========================================
-    // DISPLAY MEMBERS
+    // DISPLAY Members
     // ==========================================
-
     public void DisplayMembers()
     {
         using var connection = _database.GetConnection();
@@ -201,10 +227,13 @@ public class Library
         }
     }
 
-    // ==========================================
-    // BORROW ITEM
-    // ==========================================
-
+    /// <summary>
+    /// Allows a registered member to borrow a library item.
+    /// A DB transaction ensures that the loan record and item availability are updated together.
+    /// If an operation fails, the transaction is rolled back to prevent inconsistent database records.
+    /// </summary>
+    /// <param name="memberId">Unique ID of the borrowing member.</param>
+    /// <param name="itemId">Unique ID of the selected library item.</param>
     public void BorrowItem(int memberId, int itemId)
     {
         using var connection = _database.GetConnection();
@@ -214,7 +243,7 @@ public class Library
 
         try
         {
-            // Check member
+            // check that the member exists.
             string memberQuery =
                 "SELECT COUNT(*) FROM Members WHERE MemberId = @MemberId";
 
@@ -226,7 +255,7 @@ public class Library
                     throw new LibraryException("Member not found.");
             }
 
-            // Check maximum borrowed items
+            // Check the number of currently borrowed
             string countQuery = @"
                 SELECT COUNT(*) FROM Loans
                 WHERE MemberId = @MemberId AND ReturnDate IS NULL";
@@ -242,7 +271,7 @@ public class Library
                         "A member cannot borrow more than 3 items.");
             }
 
-            // Check item availability
+            // Check item availability.
             string itemQuery = @"
                 SELECT Title, IsAvailable
                 FROM LibraryItems
@@ -269,10 +298,11 @@ public class Library
                         "This item is already borrowed and unavailable.");
             }
 
+            // Calculate borrowing and due dates.
             DateTime borrowDate = DateTime.Now;
             DateTime dueDate = borrowDate.AddDays(22);
 
-            // Insert loan
+            // Insert the borrowing record into the Loans table.
             string insertQuery = @"
                 INSERT INTO Loans
                 (MemberId, ItemId, BorrowDate, DueDate, ReturnDate)
@@ -290,7 +320,7 @@ public class Library
 
                 int loanId = (int)command.LastInsertedId;
 
-                // Update availability
+                // Update the item availability.
                 string updateQuery = @"
                     UPDATE LibraryItems
                     SET IsAvailable = FALSE
@@ -302,6 +332,8 @@ public class Library
                 updateCommand.Parameters.AddWithValue("@ItemId", itemId);
                 updateCommand.ExecuteNonQuery();
 
+                // Commit all database changes.
+                // Both the loan record and availability update are permanently saved together.
                 transaction.Commit();
 
                 Console.WriteLine("\nBorrowing successful!");
@@ -309,30 +341,41 @@ public class Library
                 Console.WriteLine($"Item: {itemTitle}");
                 Console.WriteLine($"Due Date: {dueDate:d}");
 
+                // The Library class calls the interface method without needing to know how notifications are sent.
                 Inotifier.SendNotification(
                     $"You borrowed '{itemTitle}'. Due date: {dueDate:d}");
             }
         }
         catch
         {
+            // Rollback reverses uncommitted database changes if any borrowing operation fails.
             transaction.Rollback();
+            // Re-throws the original exception for the calling application to handle.
             throw;
         }
     }
 
     // ==========================================
-    // RETURN ITEM
+    // Display All Return Items
     // ==========================================
-
+    /// <summary>
+    /// Returns a previously borrowed library item.
+    /// </summary>
+    /// <param name="loanId">Unique ID of the loan record.</param>
     public void ReturnItem(int loanId)
     {
+        // Establish a database connection.
         using var connection = _database.GetConnection();
         connection.Open();
 
+        // Begin a transaction to maintain database consistency.
+        // If an operation fails, all changes can be rolled back.
         using var transaction = connection.BeginTransaction();
 
         try
         {
+            // Retrieve the borrowed item's ID and return date.
+            // FOR UPDATE locks the selected record during the transaction to prevent conflicting updates.
             string selectQuery = @"
                 SELECT ItemId, ReturnDate
                 FROM Loans
@@ -343,20 +386,23 @@ public class Library
 
             using (var command = new MySqlCommand(selectQuery, connection, transaction))
             {
+                // Use a parameterized query for safer database access.
                 command.Parameters.AddWithValue("@LoanId", loanId);
 
                 using var reader = command.ExecuteReader();
 
+                // Validate whether the loan record exists.
                 if (!reader.Read())
                     throw new LibraryException("Loan not found.");
 
                 itemId = reader.GetInt32("ItemId");
 
+                // Prevent returning the same item more than once.
                 if (reader["ReturnDate"] != DBNull.Value)
                     throw new LibraryException("This item has already been returned.");
             }
 
-            // Update loan return date
+            // Update the loan record with the current return date.
             string returnQuery = @"
                 UPDATE Loans
                 SET ReturnDate = @ReturnDate
@@ -370,7 +416,7 @@ public class Library
                 command.ExecuteNonQuery();
             }
 
-            // Update item availability
+            // Make the returned library item available for borrowing.
             string updateQuery = @"
                 UPDATE LibraryItems
                 SET IsAvailable = TRUE
@@ -382,7 +428,7 @@ public class Library
                 command.ExecuteNonQuery();
             }
 
-            // Get item title
+            // Retrieve the item title to display a confirmation message.
             string titleQuery =
                 "SELECT Title FROM LibraryItems WHERE ItemId = @ItemId";
 
@@ -394,29 +440,39 @@ public class Library
                 itemTitle = Convert.ToString(command.ExecuteScalar()) ?? "Library item";
             }
 
+            // Commit permanently saves all database changes.
             transaction.Commit();
 
             Console.WriteLine($"\nReturn successful: {itemTitle}");
 
+            // Notify the member after successful database operations.
             Inotifier.SendNotification(
                 $"You returned '{itemTitle}'. Thank you.");
         }
         catch
         {
+            // Roll back all database changes if an operation fails.
             transaction.Rollback();
+            // Re-throw the exception so the calling layer can handle and display the error appropriately.
             throw;
         }
     }
 
     // ==========================================
-    // DISPLAY ALL LOANS
+    // Display All Loans
     // ==========================================
-
+    /// <summary>
+    /// Retrieves and displays all loan records from the database.
+    /// </summary>
     public void DisplayAllLoans()
     {
+        // Establish a database connection using the DatabaseConnection class.
         using var connection = _database.GetConnection();
+        // Open the database connection before executing SQL.
         connection.Open();
 
+        // SQL JOIN retrieves related information from Loans, Members, and LibraryItems tables.
+        // This avoids displaying only foreign key IDs.
         string query = @"
             SELECT l.LoanId, m.FullName, i.Title,
                    l.BorrowDate, l.DueDate, l.ReturnDate
@@ -425,23 +481,31 @@ public class Library
             INNER JOIN LibraryItems i ON l.ItemId = i.ItemId
             ORDER BY l.LoanId";
 
+        // Create a command object to execute the SQL query.
         using var command = new MySqlCommand(query, connection);
+        // ExecuteReader retrieves multiple records from the database.
         using var reader = command.ExecuteReader();
 
         Console.WriteLine("\n========== ALL LOANS ==========");
 
+        // Check whether the query returned any records.
+        // displaying a meaningful message when the loan table is empty.
         if (!reader.HasRows)
         {
             Console.WriteLine("No loans recorded.");
             return;
         }
 
+        // Read database records one by one.
         while (reader.Read())
         {
+            // ReturnDate is NULL when an item has not yet been returned.
+            // DBNull.Value represents SQL NULL in C#.
             string status = reader["ReturnDate"] == DBNull.Value
                 ? "Borrowed"
                 : "Returned";
 
+            // Display the retrieved loan information.
             Console.WriteLine("-----------------------------------");
             Console.WriteLine($"Loan ID: {reader["LoanId"]}");
             Console.WriteLine($"Member: {reader["FullName"]}");
@@ -453,14 +517,22 @@ public class Library
     }
 
     // ==========================================
-    // DISPLAY MEMBER LOANS
+    // Display Member Loans
     // ==========================================
-
+    /// <summary>
+    /// Displays all loan records belonging to a specific member.
+    /// </summary>
+    /// <param name="memberId">
+    /// Unique identifier of the library member.
+    /// </param>
     public void DisplayMemberLoans(int memberId)
     {
+        // Establish and open the database connection.        
         using var connection = _database.GetConnection();
         connection.Open();
 
+        // Retrieve loans associated with the specified member.
+        // INNER JOIN retrieves the corresponding library item title.
         string query = @"
             SELECT l.LoanId, i.Title, l.BorrowDate,
                    l.DueDate, l.ReturnDate
@@ -469,25 +541,32 @@ public class Library
             WHERE l.MemberId = @MemberId
             ORDER BY l.LoanId";
 
+        // Create a command using the SQL query and connection.
         using var command = new MySqlCommand(query, connection);
+        // Parameterized query helps prevent SQL injection.
         command.Parameters.AddWithValue("@MemberId", memberId);
 
+        // Execute the query and retrieve matching records.
         using var reader = command.ExecuteReader();
 
         Console.WriteLine("\n========== MEMBER LOANS ==========");
 
+        // Handle the situation where the member has no loan history.
         if (!reader.HasRows)
         {
             Console.WriteLine("No loans found for this member.");
             return;
         }
 
+        // Iterate through all loan records returned by the query.
         while (reader.Read())
         {
+            // Determine whether the item has been returned.
             string status = reader["ReturnDate"] == DBNull.Value
                 ? "Borrowed"
                 : "Returned";
 
+            // Display individual member loan details.
             Console.WriteLine("-----------------------------------");
             Console.WriteLine($"Loan ID: {reader["LoanId"]}");
             Console.WriteLine($"Item: {reader["Title"]}");
@@ -498,14 +577,19 @@ public class Library
     }
 
     // ==========================================
-    // DISPLAY OVERDUE LOANS
+    // Display Overdue Loans
     // ==========================================
-
+    /// <summary>
+    /// Retrieves and displays all overdue library loans.
+    /// </summary>
     public void DisplayOverdueLoans()
     {
+        // Get a database connection and open it.
         using var connection = _database.GetConnection();
         connection.Open();
 
+        // Retrieve loans that have not been returned and whose due dates have already passed.
+        // NOW() obtains the current date and time from the MySQL database server.
         string query = @"
             SELECT l.LoanId, m.FullName, i.Title, l.DueDate
             FROM Loans l
@@ -515,19 +599,24 @@ public class Library
             AND l.DueDate < NOW()
             ORDER BY l.DueDate";
 
+        // Prepare the SQL command.
         using var command = new MySqlCommand(query, connection);
+        // Execute the query and retrieve overdue loan records.
         using var reader = command.ExecuteReader();
 
         Console.WriteLine("\n========== OVERDUE LOANS ==========");
 
+        // Display a message if no overdue loans exist.
         if (!reader.HasRows)
         {
             Console.WriteLine("No overdue loans.");
             return;
         }
 
+        // Iterate through the overdue loan records.
         while (reader.Read())
         {
+            // Display relevant overdue loan information.
             Console.WriteLine("-----------------------------------");
             Console.WriteLine($"Loan ID: {reader["LoanId"]}");
             Console.WriteLine($"Member: {reader["FullName"]}");
